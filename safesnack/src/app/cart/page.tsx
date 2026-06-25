@@ -16,52 +16,73 @@ export default function CartPage() {
 
   if (lines.length === 0) {
     return (
-      <main className="ep-page">
-        <div className="ep-card mx-auto max-w-2xl px-6 py-16 text-center">
-          <p className="ep-kicker">Your cart</p>
-          <h1 className="mt-4 text-4xl font-bold">Ready when you are.</h1>
-          <p className="mt-4 text-charcoal/60">Your cart is empty. Find a snack that fits your day.</p>
-          <Link href="/products" className="btn-primary mt-8 px-7">Shop snacks</Link>
+      <main className="relative w-full max-w-7xl mx-auto px-4 py-12 md:py-24">
+        <div className="glass-panel mx-auto max-w-2xl px-6 py-20 text-center">
+          <p className="inline-flex items-center rounded-full border border-clay/30 bg-clay/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-clay shadow-sm backdrop-blur-md mb-6">
+            Your cart
+          </p>
+          <h1 className="mt-2 text-5xl md:text-6xl font-display font-bold leading-[1.05] tracking-tight text-white text-glow">
+            Ready when you are.
+          </h1>
+          <p className="mt-6 text-xl leading-relaxed text-white/70 font-light">
+            Your cart is empty. Find a snack that fits your day.
+          </p>
+          <div className="mt-10">
+            <Link href="/products" className="glass-button glass-button-primary px-8 py-4 text-base">
+              Shop snacks
+            </Link>
+          </div>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="ep-page">
+    <main className="relative w-full max-w-7xl mx-auto px-4 py-12 md:py-16">
       <div>
-        <p className="ep-kicker">Your selection</p>
-        <h1 className="ep-title mt-4">Cart.</h1>
+        <p className="inline-flex items-center rounded-full border border-clay/30 bg-clay/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-clay shadow-sm backdrop-blur-md mb-4">
+          Your selection
+        </p>
+        <h1 className="mt-2 text-5xl md:text-6xl font-display font-bold leading-[1.05] tracking-tight text-white text-glow">
+          Cart.
+        </h1>
+        
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_360px]">
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {lines.map((line) => (
-              <li key={line.variantId} className="ep-card grid gap-5 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+              <li key={line.variantId} className="glass-panel p-6 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-center transition-all hover:bg-white/10">
                 <div>
-                  <p className="text-lg font-bold">{line.name}</p>
-                  <p className="mt-1 text-sm text-charcoal/55">{line.label} • {inr(line.price)}</p>
+                  <p className="text-xl font-display font-semibold text-white">{line.name}</p>
+                  <p className="mt-2 text-sm font-medium text-white/60">{line.label} • {inr(line.price)}</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center rounded-full border border-charcoal/10 bg-white">
-                    <button onClick={() => update(lines.map((item) => item.variantId === line.variantId ? { ...item, qty: Math.max(1, item.qty - 1) } : item))} className="h-11 w-11 text-lg" aria-label="Decrease quantity">−</button>
-                    <span className="w-9 text-center font-bold tabular-nums">{line.qty}</span>
-                    <button onClick={() => update(lines.map((item) => item.variantId === line.variantId ? { ...item, qty: item.qty + 1 } : item))} className="h-11 w-11 text-lg" aria-label="Increase quantity">+</button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex items-center rounded-full border border-white/20 bg-white/5 backdrop-blur-md overflow-hidden">
+                    <button onClick={() => update(lines.map((item) => item.variantId === line.variantId ? { ...item, qty: Math.max(1, item.qty - 1) } : item))} className="h-10 w-10 text-xl font-light text-white/80 hover:bg-white/10 hover:text-white transition-colors" aria-label="Decrease quantity">−</button>
+                    <span className="w-8 text-center font-bold text-white tabular-nums">{line.qty}</span>
+                    <button onClick={() => update(lines.map((item) => item.variantId === line.variantId ? { ...item, qty: item.qty + 1 } : item))} className="h-10 w-10 text-xl font-light text-white/80 hover:bg-white/10 hover:text-white transition-colors" aria-label="Increase quantity">+</button>
                   </div>
-                  <span className="min-w-20 text-right font-bold tabular-nums">{inr(line.price * line.qty)}</span>
-                  <button onClick={() => update(lines.filter((item) => item.variantId !== line.variantId))} className="min-h-11 px-2 text-sm font-bold text-clay">Remove</button>
+                  <span className="min-w-20 text-right text-lg font-bold text-white tabular-nums">{inr(line.price * line.qty)}</span>
+                  <button onClick={() => update(lines.filter((item) => item.variantId !== line.variantId))} className="min-h-11 px-3 text-sm font-bold text-clay hover:text-white transition-colors">Remove</button>
                 </div>
               </li>
             ))}
           </ul>
 
-          <aside className="ep-card h-fit p-6 lg:sticky lg:top-28">
-            <h2 className="text-xl font-bold">Order summary</h2>
-            <div className="mt-6 flex justify-between border-t border-charcoal/10 pt-5">
-              <span className="text-charcoal/60">Subtotal</span>
-              <span className="text-xl font-extrabold tabular-nums">{inr(total)}</span>
+          <aside className="glass-panel h-fit p-8 lg:sticky lg:top-28">
+            <h2 className="text-2xl font-display font-bold text-white mb-6">Order summary</h2>
+            <div className="flex justify-between border-t border-white/10 pt-6">
+              <span className="text-white/60 font-medium">Subtotal</span>
+              <span className="text-2xl font-display font-bold text-white tabular-nums">{inr(total)}</span>
             </div>
-            <p className="mt-2 text-xs leading-5 text-charcoal/45">Delivery and discounts are calculated at checkout.</p>
-            <Link href="/checkout" className="btn-primary mt-6 w-full">Checkout</Link>
-            <a href={`https://wa.me/${WHATSAPP}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-secondary mt-3 w-full">Order on WhatsApp</a>
+            <p className="mt-4 text-xs leading-relaxed text-white/50 font-light">Delivery and discounts are calculated at checkout.</p>
+            <div className="mt-8 space-y-3">
+              <Link href="/checkout" className="glass-button glass-button-primary w-full py-4 text-base flex justify-center">
+                Checkout
+              </Link>
+              <a href={`https://wa.me/${WHATSAPP}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="glass-button w-full py-4 text-base flex justify-center">
+                Order on WhatsApp
+              </a>
+            </div>
           </aside>
         </div>
       </div>

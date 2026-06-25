@@ -17,8 +17,8 @@ export default async function AccountLayout({ children }: { children: React.Reac
   if (!user) redirect("/login?next=/account");
 
   return (
-    <main className="ep-page">
-      <div>
+    <main className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+      <div className="w-full">
       <p className="ep-kicker">Customer space</p>
       <h1 className="mt-3 text-5xl font-bold tracking-[-.06em]">My account</h1>
       <div className="mt-10 grid gap-8 lg:grid-cols-[230px_1fr]">

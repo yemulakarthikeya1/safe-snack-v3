@@ -60,33 +60,36 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   return (
-    <main className="ep-page">
+    <main className="relative w-full max-w-7xl mx-auto px-4 py-12 md:py-16">
       <div>
       <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
         {/* Gallery */}
-        <div>
-          <div className="aspect-square overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white">
-            {gallery[0] ? (
-              <ClientImage
-                src={gallery[0].url}
-                alt={product.name}
-                className="h-full w-full object-cover"
-                fallback={<div className="flex h-full items-center justify-center p-8 text-center text-2xl font-bold text-charcoal/50">{product.name}</div>}
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center p-8 text-center text-2xl font-bold text-charcoal/50">{product.name}</div>
-            )}
+        <div className="flex flex-col gap-4">
+          <div className="glass-panel aspect-square overflow-hidden p-2">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.75rem] bg-white/5">
+              {gallery[0] ? (
+                <ClientImage
+                  src={gallery[0].url}
+                  alt={product.name}
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  fallback={<div className="flex h-full items-center justify-center p-8 text-center text-4xl font-display font-light text-white/20">{product.name}</div>}
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center p-8 text-center text-4xl font-display font-light text-white/20">{product.name}</div>
+              )}
+            </div>
           </div>
           {gallery.length > 1 && (
-            <div className="mt-4 grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-4">
               {gallery.slice(1, 5).map((g, i) => (
-                <ClientImage
-                  key={i}
-                  src={g.url}
-                  alt=""
-                  className="aspect-square rounded-xl object-cover"
-                  fallback={<div className="aspect-square rounded-xl bg-sage/50" />}
-                />
+                <div key={i} className="glass-card aspect-square overflow-hidden p-1">
+                  <ClientImage
+                    src={g.url}
+                    alt=""
+                    className="h-full w-full rounded-2xl object-cover"
+                    fallback={<div className="h-full w-full rounded-2xl bg-white/10" />}
+                  />
+                </div>
               ))}
             </div>
           )}
@@ -95,21 +98,33 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {/* Info */}
         <div className="h-fit lg:sticky lg:top-28">
           {product.brand?.is_house_brand && (
-            <span className="ep-kicker">SafeSnack original</span>
+            <span className="inline-flex items-center rounded-full border border-clay/30 bg-clay/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-clay shadow-sm backdrop-blur-md mb-4">
+              SafeSnack original
+            </span>
           )}
-          <h1 className="mt-3 text-4xl font-bold leading-[1.02] tracking-[-.055em] md:text-6xl">{product.name}</h1>
-          <p className="mt-5 max-w-xl leading-7 text-charcoal/60">{product.description}</p>
+          <h1 className="mt-2 text-5xl md:text-6xl font-display font-bold leading-[1.05] tracking-tight text-white text-glow">
+            {product.name}
+          </h1>
+          <p className="mt-6 text-xl leading-relaxed text-white/70 font-light max-w-xl">
+            {product.description}
+          </p>
+          
           {product.dietary_tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {product.dietary_tags.map((t) => (
-                <span key={t} className="ep-chip">{t}</span>
+                <span key={t} className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-medium text-white/90 shadow-sm backdrop-blur-md">
+                  {t}
+                </span>
               ))}
             </div>
           )}
-          <VariantPicker productName={product.name} variants={product.variant} />
-          <div><WishlistButton productId={product.id} /></div>
+          
+          <div className="mt-8">
+            <VariantPicker productName={product.name} variants={product.variant} />
+          </div>
+          <div className="mt-4"><WishlistButton productId={product.id} /></div>
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-12 space-y-4">
             <Story title="Benefits" body={product.benefits} />
             <Story title="Our Story" body={product.story} />
             <Story title="Featured Ingredients" body={product.featured_ingredients} />
@@ -120,51 +135,59 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {/* Reviews */}
-      <section className="mt-24 border-t border-charcoal/10 pt-16">
-        <div className="flex items-baseline gap-4">
-          <h2 className="text-3xl font-bold">Reviews</h2>
+      <section className="mt-24 pt-16">
+        <div className="flex items-baseline gap-4 mb-8">
+          <h2 className="text-4xl font-display font-bold text-white text-glow">Reviews</h2>
           {reviewList.length > 0 && (
-            <span className="text-sm text-charcoal/60">
+            <span className="text-base text-white/60 font-medium">
               <span className="text-clay">★</span> {avg.toFixed(1)} · {reviewList.length} review{reviewList.length > 1 ? "s" : ""}
             </span>
           )}
         </div>
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_360px]">
-          <div className="space-y-6">
-            {reviewList.length === 0 && <p className="text-sm text-charcoal/50">No reviews yet. Be the first.</p>}
-            {reviewList.map((r, i) => (
-              <figure key={i} className="ep-card p-5">
-                <figcaption className="flex items-center gap-2 text-sm">
-                  <span className="text-clay">{"★".repeat(r.rating)}<span className="text-charcoal/20">{"★".repeat(5 - r.rating)}</span></span>
-                  <span className="font-medium">{(r.profile as unknown as { name: string | null } | null)?.name ?? "Customer"}</span>
-                  {r.verified_purchase && <span className="ep-chip">Verified purchase</span>}
-                </figcaption>
-                {r.title && <p className="mt-3 text-lg font-bold">{r.title}</p>}
-                {r.body && <p className="mt-1 text-sm text-charcoal/70">{r.body}</p>}
-              </figure>
-            ))}
-          </div>
+        <div className="glass-panel p-8 md:p-12">
+          <div className="grid gap-12 lg:grid-cols-[1fr_360px]">
+            <div className="space-y-6">
+              {reviewList.length === 0 && <p className="text-base text-white/50 font-light">No reviews yet. Be the first.</p>}
+              {reviewList.map((r, i) => (
+                <figure key={i} className="glass-card p-6 border-white/10 hover:border-white/20">
+                  <figcaption className="flex items-center gap-3 text-sm">
+                    <span className="text-clay tracking-widest">{"★".repeat(r.rating)}<span className="text-white/20">{"★".repeat(5 - r.rating)}</span></span>
+                    <span className="font-semibold text-white/90">{(r.profile as unknown as { name: string | null } | null)?.name ?? "Customer"}</span>
+                    {r.verified_purchase && (
+                      <span className="inline-flex items-center rounded-full border border-clay/20 bg-clay/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-clay">
+                        Verified
+                      </span>
+                    )}
+                  </figcaption>
+                  {r.title && <p className="mt-4 text-lg font-display font-semibold text-white">{r.title}</p>}
+                  {r.body && <p className="mt-2 text-sm leading-relaxed text-white/70">{r.body}</p>}
+                </figure>
+              ))}
+            </div>
 
-          <div>
-            {user ? (
-              <>
-                <h3 className="font-serif text-lg text-forest">Write a review</h3>
-                <div className="mt-3"><ReviewForm productId={product.id} /></div>
-              </>
-            ) : (
-              <p className="text-sm text-charcoal/60">
-                <Link href={`/login?next=/products/${product.slug}`} className="text-clay hover:underline">Sign in</Link> to write a review.
-              </p>
-            )}
+            <div className="h-fit lg:sticky lg:top-28">
+              {user ? (
+                <div className="glass-card p-6 border-white/10">
+                  <h3 className="font-display font-semibold text-xl text-white mb-4">Write a review</h3>
+                  <ReviewForm productId={product.id} />
+                </div>
+              ) : (
+                <div className="glass-card p-6 text-center border-white/10">
+                  <p className="text-sm text-white/70 leading-relaxed">
+                    <Link href={`/login?next=/products/${product.slug}`} className="text-clay hover:text-white transition-colors font-bold border-b border-clay/30 hover:border-white">Sign in</Link> to write a review.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
-        <section className="mt-20">
-          <h2 className="text-3xl font-bold">Frequently bought together</h2>
-          <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <section className="mt-24">
+          <h2 className="text-4xl font-display font-bold text-white text-glow mb-10">Frequently bought together</h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
             {related.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         </section>
@@ -172,7 +195,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="sr-only">{inr(priceFrom(product))}</p>
-      <Link href="/products" className="mt-12 inline-flex min-h-11 items-center text-sm font-bold text-clay">← Back to shop</Link>
+      <Link href="/products" className="mt-16 inline-flex min-h-11 items-center text-sm font-bold text-white/60 hover:text-white transition-colors">
+        ← Back to shop
+      </Link>
       </div>
     </main>
   );
@@ -181,9 +206,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 function Story({ title, body }: { title: string; body: string | null }) {
   if (!body) return null;
   return (
-    <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
-      <h3 className="font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-charcoal/60">{body}</p>
+    <div className="glass-card p-6 border-white/10 hover:border-white/20">
+      <h3 className="font-display font-semibold text-lg text-white">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-white/70">{body}</p>
     </div>
   );
 }

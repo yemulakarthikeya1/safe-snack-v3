@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Outfit, Manrope } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageTransition } from "@/components/ui/PageTransition";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-display" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-body" });
+const plusJakartaSans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://safesnack.in";
 
@@ -39,8 +39,9 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${manrope.variable}`}>
-      <body className="font-sans antialiased">
+    <html lang="en" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
+      <body className="font-sans antialiased text-charcoal bg-canvas">
+        <div className="bg-mesh fixed inset-0 -z-50 pointer-events-none" />
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />
         <div id="main" className="min-h-[70dvh]">

@@ -10,10 +10,10 @@ export const revalidate = 60;
 
 const TRUST = ["Sugar-free choices", "Diabetic-friendly range", "Ingredient-first curation", "Hyderabad delivery"];
 const DIETS = [
-  { title: "Diabetic-friendly", body: "Explore products selected for people making more careful sugar choices.", href: "/products?tag=diabetic", tone: "bg-[#E9EFFB]" },
-  { title: "Keto", body: "Low-carb snacks for routines that need fewer compromises.", href: "/products?tag=keto", tone: "bg-[#E7F0E9]" },
-  { title: "Vegan", body: "Plant-based picks with clear ingredient information.", href: "/products?tag=vegan", tone: "bg-[#F8E7EC]" },
-  { title: "Sugar-free", body: "Everyday treats without added sugar.", href: "/products?tag=sugar-free", tone: "bg-[#F2EBDD]" },
+  { title: "Diabetic-friendly", body: "Explore products selected for people making more careful sugar choices.", href: "/products?tag=diabetic" },
+  { title: "Keto", body: "Low-carb snacks for routines that need fewer compromises.", href: "/products?tag=keto" },
+  { title: "Vegan", body: "Plant-based picks with clear ingredient information.", href: "/products?tag=vegan" },
+  { title: "Sugar-free", body: "Everyday treats without added sugar.", href: "/products?tag=sugar-free" },
 ];
 const INGREDIENTS = [
   ["Maltitol and maltodextrin", "Monk fruit and stevia"],
@@ -39,75 +39,114 @@ export default async function Home() {
   const heroCta = hc?.hero_cta || "Shop snacks";
 
   return (
-    <main>
-      <section className="site-shell grid min-h-[calc(100dvh-5rem)] items-center gap-8 py-10 lg:grid-cols-[.9fr_1.1fr] lg:py-16">
+    <main className="relative w-full max-w-7xl mx-auto px-4 pb-24">
+      {/* Hero Section */}
+      <section className="grid min-h-[calc(100dvh-7rem)] items-center gap-12 pt-10 pb-20 lg:grid-cols-[1fr_1fr]">
         <FadeIn>
           <div className="max-w-2xl">
-            <p className="ep-kicker">SafeSnack Hyderabad</p>
-            <h1 className="ep-title mt-5">{heroTitle}</h1>
-            <p className="ep-copy mt-6 text-lg">{heroSubtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="btn-primary px-7">{heroCta}</Link>
-              <Link href="/bundles" className="btn-secondary px-7">Explore bundles</Link>
+            <div className="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80 mb-6 shadow-sm backdrop-blur-md">
+              SafeSnack Hyderabad
+            </div>
+            <h1 className="text-5xl md:text-7xl font-display font-bold leading-[1.05] tracking-tight text-white text-glow">
+              {heroTitle}
+            </h1>
+            <p className="mt-6 text-xl leading-relaxed text-white/80 font-light max-w-xl">
+              {heroSubtitle}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link href="/products" className="btn-shimmer">{heroCta}</Link>
+              <Link href="/bundles" className="btn-secondary">Explore bundles</Link>
             </div>
           </div>
         </FadeIn>
         <FadeIn direction="scale" delay={100}>
-          <div className="snack-window relative min-h-[420px] overflow-hidden rounded-[2rem] bg-[#eadde1] lg:min-h-[640px]">
+          <div className="glass-panel relative min-h-[420px] overflow-hidden lg:min-h-[640px] group">
             <Image
               src="/images/safesnack/hero-snack-window.png"
               alt="SafeSnack beetroot chips with snack ingredients"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 56vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-1000 group-hover:scale-105"
             />
-            <div className="absolute bottom-4 right-4 max-w-[210px] rounded-2xl bg-white/90 p-4 backdrop-blur">
-              <p className="text-sm font-bold">Made to be chosen clearly.</p>
-              <p className="mt-1 text-xs leading-5 text-charcoal/60">Dietary tags, variants, ingredients, and pricing stay easy to scan.</p>
+            {/* Ambient overlay for image */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none" />
+            
+            <div className="absolute bottom-6 right-6 max-w-[240px] rounded-2xl bg-white/10 p-5 backdrop-blur-xl border border-white/20 shadow-glass">
+              <p className="text-sm font-bold text-white">Made to be chosen clearly.</p>
+              <p className="mt-2 text-xs leading-relaxed text-white/70">Dietary tags, variants, ingredients, and pricing stay easy to scan.</p>
             </div>
           </div>
         </FadeIn>
       </section>
 
-      <section className="border-y border-charcoal/10 bg-white">
-        <div className="site-shell grid grid-cols-2 md:grid-cols-4">
+      {/* Trust Strip */}
+      <section className="glass-panel my-12 hidden md:block">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
           {TRUST.map((item) => (
-            <p key={item} className="flex min-h-20 items-center justify-center border-charcoal/10 px-4 text-center text-xs font-bold uppercase tracking-[.1em] text-charcoal/65 md:border-r md:last:border-r-0">
+            <p key={item} className="flex min-h-[5rem] items-center justify-center px-4 text-center text-xs font-bold uppercase tracking-widest text-white/70">
               {item}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="site-shell py-24 lg:py-32">
-        <FadeIn><SectionHeading kicker="SafeSnack Originals" title="Start with our own shelf." body="House-brand products get first place, with clean product details and no visual clutter." /></FadeIn>
+      {/* Originals Shelf */}
+      <section className="py-20 lg:py-28">
+        <FadeIn>
+          <div className="max-w-2xl mb-12">
+            <p className="text-clay font-bold tracking-widest uppercase text-sm mb-3">SafeSnack Originals</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-white text-glow mb-4">Start with our own shelf.</h2>
+            <p className="text-lg text-white/70">House-brand products get first place, with clean product details and no visual clutter.</p>
+          </div>
+        </FadeIn>
         {featured.length > 0 ? (
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-7">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
             {featured.map((product, index) => (
-              <FadeIn key={product.id} delay={index * 45}><ProductCard product={product} /></FadeIn>
+              <FadeIn key={product.id} delay={index * 50} className="h-full">
+                <ProductCard product={product} />
+              </FadeIn>
             ))}
           </div>
         ) : (
-          <div className="ep-card mt-10 p-8">
-            <p className="font-bold">Originals are being stocked.</p>
-            <Link href="/products" className="mt-3 inline-block text-sm font-bold text-clay">Browse all products</Link>
+          <div className="glass-panel p-8 text-center">
+            <p className="font-display font-bold text-xl text-white">Originals are being stocked.</p>
+            <Link href="/products" className="mt-4 inline-block text-sm font-bold text-clay border-b border-clay/30 pb-1 hover:border-clay transition-colors">Browse all products</Link>
           </div>
         )}
       </section>
 
-      <section className="site-shell pb-24 lg:pb-32">
-        <div className="grid overflow-hidden rounded-[2rem] border border-charcoal/10 bg-white lg:grid-cols-2">
-          <div className="relative min-h-[440px]">
-            <Image src="/images/safesnack/ingredients-flatlay.png" alt="Almonds, cocoa, millet flour, stevia and other snack ingredients" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+      {/* Ingredients */}
+      <section className="py-20 lg:py-28">
+        <div className="glass-panel grid overflow-hidden lg:grid-cols-2">
+          <div className="relative min-h-[440px] group">
+            <Image 
+              src="/images/safesnack/ingredients-flatlay.png" 
+              alt="Almonds, cocoa, millet flour, stevia and other snack ingredients" 
+              fill 
+              sizes="(max-width: 1024px) 100vw, 50vw" 
+              className="object-cover transition-transform duration-1000 group-hover:scale-105" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/20" />
           </div>
-          <div className="flex flex-col justify-center p-7 md:p-12 lg:p-16">
-            <SectionHeading kicker="Ingredient clarity" title="What leaves matters too." body="A quick way to understand the ingredient direction behind cleaner snacking." />
-            <div className="mt-8 space-y-3">
+          <div className="flex flex-col justify-center p-8 md:p-14 lg:p-20 relative z-10">
+            <div className="mb-10">
+              <p className="text-clay font-bold tracking-widest uppercase text-sm mb-3">Ingredient clarity</p>
+              <h2 className="text-4xl font-display font-bold text-white text-glow mb-4">What leaves matters too.</h2>
+              <p className="text-lg text-white/70">A quick way to understand the ingredient direction behind cleaner snacking.</p>
+            </div>
+            
+            <div className="space-y-4">
               {INGREDIENTS.map(([avoid, choose]) => (
-                <div key={avoid} className="grid gap-2 rounded-2xl bg-bone p-4 sm:grid-cols-2">
-                  <div><span className="text-xs font-bold text-charcoal/45">Less of</span><p className="mt-1 font-bold">{avoid}</p></div>
-                  <div><span className="text-xs font-bold text-clay">Look for</span><p className="mt-1 font-bold">{choose}</p></div>
+                <div key={avoid} className="glass-card grid gap-4 p-5 sm:grid-cols-2 border border-white/10 hover:border-white/20">
+                  <div>
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-white/40">Less of</span>
+                    <p className="mt-1 font-medium text-white/80">{avoid}</p>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-clay">Look for</span>
+                    <p className="mt-1 font-medium text-white">{choose}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -115,65 +154,111 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-24 text-white lg:py-32">
-        <div className="site-shell">
-          <SectionHeading kicker="Shop your way" title="One store. Different needs." body="Choose a dietary path without learning a new interface." />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {DIETS.map((diet) => (
-              <Link key={diet.title} href={diet.href} className={`${diet.tone} group min-h-64 rounded-2xl p-7 text-charcoal transition-transform duration-300 hover:-translate-y-1 md:p-10`}>
-                <h3 className="text-3xl font-bold">{diet.title}</h3>
-                <p className="mt-4 max-w-sm leading-7 text-charcoal/65">{diet.body}</p>
-                <span className="mt-10 inline-block font-bold text-clay transition-transform group-hover:translate-x-1">Browse range</span>
+      {/* Shop your way / Diets */}
+      <section className="py-20 lg:py-28">
+        <div className="max-w-2xl mb-12">
+          <p className="text-clay font-bold tracking-widest uppercase text-sm mb-3">Shop your way</p>
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-white text-glow mb-4">One store. Different needs.</h2>
+          <p className="text-lg text-white/70">Choose a dietary path without learning a new interface.</p>
+        </div>
+        
+        <div className="grid gap-6 md:grid-cols-2">
+          {DIETS.map((diet, index) => (
+            <FadeIn key={diet.title} delay={index * 50}>
+              <Link href={diet.href} className="glass-card group flex flex-col justify-between min-h-64 p-8 md:p-10">
+                <div>
+                  <h3 className="text-3xl font-display font-bold text-white group-hover:text-glow transition-all">{diet.title}</h3>
+                  <p className="mt-4 max-w-sm leading-relaxed text-white/70">{diet.body}</p>
+                </div>
+                <div className="mt-10 flex items-center justify-between">
+                  <span className="font-bold text-clay tracking-wide">Browse range</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all group-hover:bg-clay group-hover:-rotate-45">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </div>
               </Link>
-            ))}
-          </div>
+            </FadeIn>
+          ))}
         </div>
       </section>
 
-      <section className="site-shell py-24 lg:py-32">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
-          <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] lg:min-h-[620px]">
-            <Image src="/images/safesnack/bundle-feature.png" alt="SafeSnack bundle selection with cookies, chocolate, nuts and beetroot chips" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+      {/* Bundles */}
+      <section className="py-20 lg:py-28">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
+          <div className="glass-panel relative min-h-[420px] overflow-hidden lg:min-h-[620px] group">
+            <Image 
+              src="/images/safesnack/bundle-feature.png" 
+              alt="SafeSnack bundle selection with cookies, chocolate, nuts and beetroot chips" 
+              fill 
+              sizes="(max-width: 1024px) 100vw, 58vw" 
+              className="object-cover transition-transform duration-1000 group-hover:scale-105" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
           </div>
           <div className="lg:pl-8">
-            <SectionHeading kicker="Bundles" title="A better stocked snack shelf." body="Curated combinations make it easier to try more while keeping one clear checkout." />
-            <Link href="/bundles" className="btn-primary mt-8 px-7">See bundles</Link>
+            <p className="text-clay font-bold tracking-widest uppercase text-sm mb-3">Bundles</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-white text-glow mb-4">A better stocked snack shelf.</h2>
+            <p className="text-lg text-white/70 mb-8">Curated combinations make it easier to try more while keeping one clear checkout.</p>
+            <Link href="/bundles" className="btn-shimmer">See bundles</Link>
           </div>
         </div>
       </section>
 
-      <section className="site-shell pb-24 lg:pb-32">
-        <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="ep-card flex flex-col justify-center p-7 md:p-12">
-            <SectionHeading kicker="Local roots" title="Prepared with care in Hyderabad." body="Our storefront connects thoughtful product curation with local service and a direct line to SafeSnack." />
-            <a href="https://www.instagram.com/safesnack.in/" target="_blank" rel="noreferrer" className="btn-secondary mt-8 w-fit px-7">Visit Instagram</a>
+      {/* Local roots */}
+      <section className="py-20 lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="glass-panel flex flex-col justify-center p-8 md:p-14">
+            <p className="text-clay font-bold tracking-widest uppercase text-sm mb-3">Local roots</p>
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-white text-glow mb-4">Prepared with care in Hyderabad.</h2>
+            <p className="text-lg text-white/70 mb-10">Our storefront connects thoughtful product curation with local service and a direct line to SafeSnack.</p>
+            <a href="https://www.instagram.com/safesnack.in/" target="_blank" rel="noreferrer" className="btn-secondary w-fit">Visit Instagram</a>
           </div>
-          <div className="relative min-h-[480px] overflow-hidden rounded-[2rem]">
-            <Image src="/images/safesnack/brand-kitchen.png" alt="Baker preparing a fresh batch in a clean kitchen" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
+          <div className="glass-panel relative min-h-[480px] overflow-hidden group">
+            <Image 
+              src="/images/safesnack/brand-kitchen.png" 
+              alt="Baker preparing a fresh batch in a clean kitchen" 
+              fill 
+              sizes="(max-width: 1024px) 100vw, 60vw" 
+              className="object-cover transition-transform duration-1000 group-hover:scale-105" 
+            />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-charcoal/10 bg-white py-24">
-        <div className="site-shell grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <SectionHeading title="Questions, answered plainly." body="Useful details before you choose a snack." />
-          <div className="divide-y divide-charcoal/10">
+      {/* FAQ */}
+      <section className="py-20 lg:py-28">
+        <div className="glass-panel p-8 md:p-16 grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white text-glow mb-4">Questions, answered plainly.</h2>
+            <p className="text-lg text-white/70">Useful details before you choose a snack.</p>
+          </div>
+          <div className="divide-y divide-white/10">
             {FAQ.map(([question, answer]) => (
-              <details key={question} className="group py-5">
-                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-5 text-lg font-bold">
-                  {question}<span className="text-2xl font-normal text-clay transition-transform group-open:rotate-45">+</span>
+              <details key={question} className="group py-6">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-5 text-xl font-display font-medium text-white transition-colors hover:text-clay">
+                  {question}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-lg font-normal text-clay transition-all group-open:rotate-45 group-open:bg-clay group-open:text-white">
+                    +
+                  </span>
                 </summary>
-                <p className="max-w-2xl pb-2 pr-10 leading-7 text-charcoal/60">{answer}</p>
+                <p className="max-w-2xl pt-4 pb-2 pr-10 leading-relaxed text-white/60 font-light">{answer}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="site-shell py-24 text-center lg:py-32">
-        <h2 className="mx-auto max-w-3xl text-5xl font-bold leading-[.98] tracking-[-.06em] md:text-7xl">Find your next safe snack.</h2>
-        <p className="mx-auto mt-6 max-w-xl text-charcoal/60">Browse by category, dietary preference, or product name.</p>
-        <Link href="/products" className="btn-primary mt-8 px-8">Shop snacks</Link>
+      {/* Final CTA */}
+      <section className="py-24 text-center lg:py-36">
+        <h2 className="mx-auto max-w-4xl text-6xl md:text-8xl font-display font-bold leading-[1.05] tracking-tight text-white text-glow">
+          Find your next safe snack.
+        </h2>
+        <p className="mx-auto mt-8 max-w-xl text-xl text-white/70 font-light">
+          Browse by category, dietary preference, or product name.
+        </p>
+        <div className="mt-12">
+          <Link href="/products" className="btn-shimmer text-lg h-14 px-10">Shop snacks</Link>
+        </div>
       </section>
     </main>
   );

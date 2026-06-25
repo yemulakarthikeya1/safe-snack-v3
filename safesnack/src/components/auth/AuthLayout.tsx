@@ -16,9 +16,9 @@ export function AuthShell({ title, intro, children }: { title: string; intro: st
         </div>
       </div>
 
-      <div className="flex flex-col justify-center rounded-[2rem] border border-charcoal/10 bg-white p-7 md:rounded-l-none md:p-12">
+      <div className="flex flex-col justify-center rounded-[2rem] glass-panel p-7 md:rounded-l-[0rem] md:p-12">
         <h1 className="text-4xl font-bold">{title}</h1>
-        <p className="mt-2 text-sm text-charcoal/60">{intro}</p>
+        <p className="mt-2 text-sm text-white/60">{intro}</p>
         <div className="mt-8">
           <Suspense>{children}</Suspense>
         </div>
